@@ -480,6 +480,17 @@ h2{font-size:clamp(34px,8.6vw,58px);line-height:.98;text-transform:uppercase;mar
   .spec>div{grid-template-columns:88px 1fr}
 }
 </style>
+<!-- Meta Pixel (Pixel - Gironet) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1860988114303478');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1860988114303478&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 
@@ -922,6 +933,14 @@ h2{font-size:clamp(34px,8.6vw,58px);line-height:.98;text-transform:uppercase;mar
   },{rootMargin:'0px 0px -6% 0px'});
   els.forEach(function(e){io.observe(e)});
 })();
+/* Pixel: clique em qualquer botão de WhatsApp = evento Contato, com o plano no content_name */
+document.addEventListener('click',function(ev){
+  var a=ev.target.closest&&ev.target.closest('a[href*="wa.me/"]');
+  if(!a||typeof fbq!=='function')return;
+  var h=decodeURIComponent(a.getAttribute('href')||'');
+  var plano=/800 Mega/.test(h)?'Combo Ultra Gamer 800 Mega':(/1 Giga/.test(h)?'Combo Premium Gamer 1 Giga':(/dúvida/.test(h)?'Duvida planos Gamer':'Planos Gamer'));
+  fbq('track','Contact',{content_name:plano,content_category:'Planos Gamer'});
+},true);
 </script>
 </body>
 </html>
